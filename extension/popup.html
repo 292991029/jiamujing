@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>价目镜 · 本地商品对比</title><link href="style.css" rel="stylesheet"></head>
+<body>
+<header><div class="line"><h1><b>¥</b> 价目镜</h1><span id="site">当前页面</span><span class="local">仅本地分析</span></div>
+<p id="status" role="status">正在读取当前页…</p><section id="bill"></section></header>
+<main>
+<div class="line tools"><button id="again">重新分析</button><button id="compare" class="solid">加入筛选结果到对比页</button><button id="reset">重置筛选</button></div>
+<section id="filters" hidden>
+<div class="line" id="platforms"></div>
+<div class="line"><input id="q" type="search" aria-label="搜索结果" placeholder="型号、关键词，可用空格分隔"><input id="min" type="number" min="0" step="0.01" placeholder="最低价" aria-label="最低价"><input id="max" type="number" min="0" step="0.01" placeholder="最高价" aria-label="最高价"></div>
+<div id="selects" class="line"></div>
+<div class="line checks"><label><input type="checkbox" id="simple" checked>只看普通商品</label><label><input type="checkbox" id="clear">排除多型号</label><label><input type="checkbox" id="price">展示价升序</label></div>
+</section>
+<div id="counts" aria-live="polite"></div><section id="list"></section>
+<footer>仅分析已加载内容 · 未识别不代表没有优惠<br>不同规格、成色和条件价需分别比较。只有结算页整单应付可核实。</footer>
+</main><script type="module" src="app.js"></script></body></html>

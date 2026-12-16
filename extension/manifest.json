@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "价目镜 · 淘宝 京东 闲鱼",
+  "description": "点击查看当前网页的商品、规格和优惠依据。在本地临时对比，不自动领取或操作购物车。",
+  "version": "0.1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2AWFe4aQLzlTlmWMLuVinDYMv6W5EKxVnXA1ePxDT0usyZAgukkBMyNQVpMSPIx2jzPfg69LPHiuNbpMYGXAaTQ1FirKEPwUnF9f8GGCZvrGtzaOP1u/DzuJmmY6oDBjQ+kiefPVi4L0AtyerPWUsFpWygxkw2xYR48yZGqzl70zGDIRxforjVwi/mBc0hhsT85J3zIVgcELf3y9jdAxGrqjmIzjhf6yiM2DOUaRy1P8HaByE3ls9b8L5h77BbqkJIVRWK3Utr2b41ltm3FbYfqbDhR/H3JJ6VAFgZivu10nUxaZtJ2QHY/joBb3HqGTcr6lCx7LfPI4vCFjYzNZyQIDAQAB",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "价目镜 · 分析当前页面",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; img-src 'self'; base-uri 'none'"
+  }
+}
