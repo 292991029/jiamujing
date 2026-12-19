@@ -1,15 +1,35 @@
-# 价目镜
+<h1 align="center">价目镜</h1>
 
-一个本地运行的 Microsoft Edge 扩展，支持淘宝（含天猫）、京东和闲鱼的桌面网页。点击图标后查看商品规格、筛选不同型号和成色，核对页面上的优惠算式。
+<p align="center">
+  <strong>在一个页面里比较淘宝、天猫、京东和闲鱼的报价</strong><br>
+  按型号和规格筛选，展开查看优惠依据，点击商品回到原平台。<br>
+  Windows · Microsoft Edge · 默认本地分析 · 无需 API 密钥
+</p>
 
-**版本 0.5.0** · Manifest V3 · MIT · 默认本地运行，可手动调用自选模型
+<p align="center">
+  <a href="https://github.com/292991029/jiamujing/releases/download/v0.5.0/jiamujing-0.5.0.zip"><img src="docs/download.svg" width="292" alt="下载价目镜 v0.5.0 安装包（ZIP）"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/292991029/jiamujing/releases/download/v0.5.0/jiamujing-0.5.0.zip"><strong>直接下载 v0.5.0</strong></a>　·　
+  <a href="#安装">安装步骤</a>　·　
+  <a href="https://github.com/292991029/jiamujing/releases/latest">最新发布与更新说明</a>　·　
+  <a href="#隐私">隐私说明</a>
+</p>
+
+<p align="center">
+  <a href="docs/compare-v0.5.0.png"><img src="docs/compare-v0.5.0.png" width="960" alt="价目镜 v0.5.0 比价页，按 XM6 搜索并对照淘宝、京东和闲鱼的三条耳机报价"></a><br>
+  <sub>点击图片查看大图。商品和价格为演示数据，实际应付金额以结算页为准。</sub>
+</p>
 
 ## 安装
 
-1. 在 GitHub 上选择 **Code → Download ZIP**，解压到固定目录，或者克隆本仓库。
-2. 在 Edge 地址栏打开 `edge://extensions`，开启“开发人员模式”。
-3. 点击“加载解压缩的扩展”，选中仓库中的 **extension** 文件夹。该文件夹直接包含 `manifest.json`。
-4. 在工具栏固定价目镜。更新本地文件后，请在扩展管理页重新加载。
+1. [下载安装包](https://github.com/292991029/jiamujing/releases/download/v0.5.0/jiamujing-0.5.0.zip)，用 Windows 的「全部解压缩」解压到固定目录。
+2. 在 Edge 地址栏输入 `edge://extensions`，打开「开发人员模式」。
+3. 点击「加载解压缩的扩展」，选择解压后的 **`extension`** 文件夹。打开这个文件夹应能直接看到 `manifest.json`。
+4. 在 Edge 工具栏的扩展菜单里固定「价目镜」，打开商品搜索页或详情页，点击图标即可分析。
+
+**升级已有版本**　先保留需要的临时报价，再用新版 `extension` 里的文件更新原目录。在扩展管理页点击「重新加载」，重新打开比价页。
 
 ## 使用
 

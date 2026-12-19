@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="54" viewBox="0 0 292 54" role="img" aria-label="下载 Edge 安装包 ZIP">
+  <rect x=".5" y=".5" width="291" height="53" rx="13" fill="#075e50" stroke="#56a68c"/>
+  <g fill="none" stroke="#bcf68b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 15v17m-7-7 7 7 7-7M21 32v6h22v-6"/>
+  </g>
+  <text x="60" y="34" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-weight="bold" font-size="18" fill="#fff">下载 Edge 安装包</text>
+  <rect x="222" y="14" width="50" height="26" rx="7" fill="#bcf68b"/>
+  <text x="247" y="32" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="14" fill="#133c33">ZIP</text>
+</svg>
