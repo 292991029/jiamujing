@@ -1,16 +1,90 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><title>价目镜 · 本地商品对比</title><link href="style.css" rel="stylesheet"></head>
 <body>
-<header><div class="line"><h1><b>¥</b> 价目镜</h1><span id="site">当前页面</span><span class="local">仅本地分析</span></div>
+<header><div class="line"><h1><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#bcf68b"/><g fill="none" stroke="#123733" stroke-width="2.3" stroke-linecap="round"><circle cx="16" cy="16" r="10"/><path d="M23 23l6 6M12 11l4 5 4-5m-4 5v6m-3-5h6m-6 3h6"/></g></svg> 价目镜</h1><span id="site">当前页面</span><span class="local" id="mode">本地分析</span></div>
 <p id="status" role="status">正在读取当前页…</p><section id="bill"></section></header>
 <main>
-<div class="line tools"><button id="again">重新分析</button><button id="compare" class="solid">加入筛选结果到对比页</button><button id="reset">重置筛选</button></div>
+<div class="line tools"><button id="searchToggle" aria-controls="marketSearch" aria-expanded="false">跨平台比价</button><button id="again">重新分析</button><button id="compare" class="solid">加入筛选结果到对比页</button><button id="basketToggle" aria-controls="basket" aria-expanded="false" class="solid" hidden>跨店凑单</button><button id="openApi" aria-controls="api">API 复核</button><button id="reset">重置筛选</button></div>
+
+<section id="marketSearch" hidden aria-labelledby="marketHeading">
+  <div class="line"><h2 id="marketHeading">跨平台比价</h2><button id="unset" hidden>取消基准</button></div>
+  <p id="anchor"></p>
+  <div class="line queryBar">
+    <label for="terms">搜索词</label><input id="terms" maxlength="48" autocomplete="off" placeholder="试试 XM6、罗技 G304 或其他商品关键词">
+    <small>仅向所选平台发送搜索词，请勿输入个人信息。</small>
+  </div>
+  <div class="basic"><h3>基础模式</h3>
+  <div id="manual" class="line"></div>
+  <p class="muted">只打开搜索页。查看结果后点扩展图标，选择“加入对比”。</p></div>
+  <details id="enhanced">
+    <summary>增强模式 · 授权后自动读取报价</summary>
+    <p>Edge 按域名授权，可能保留至撤销。这里只读取本次新开的搜索页。授权后可单独搜索，也可勾选多个平台批量搜索。</p>
+    <div id="markets"></div>
+    <div class="line"><button id="run" class="solid" disabled>搜索并加入对比</button><button id="stop" hidden>停止读取</button>
+    <small>逐站打开，遇登录或验证停止。已打开的标签页会保留。</small></div>
+  </details>
+  <p id="marketNote" role="status"></p>
+</section>
+<section id="basket" hidden aria-labelledby="basketTitle">
+  <div class="line"><h2 id="basketTitle">跨店凑单试算</h2><button id="emptyPlan">清空试算</button></div>
+  <p>在下方商品卡片选择“计划买”和“可凑单”，再核对各件参加活动的金额。每件按一份计算，只支持同一平台的一项满减。</p>
+  <div class="line basketTools">
+    <label>活动规则 <input id="rule" placeholder="如 跨店满300减50" autocomplete="off" maxlength="60"></label>
+    <button id="fillBasis">空白计入金额填展示价</button><button id="freeShip">空白运费填 0</button>
+  </div>
+  <small id="limitHint"></small>
+  <div id="basketLines"></div>
+  <p>运费按计划商品分摊、凑单品另计。若包邮条件会变化或存在封顶、互斥、其他优惠联动，请勿按此试算。</p>
+  <label class="confirm"><input id="scope" type="checkbox">我已核对所有商品属于同一跨店活动、均可用且展示价未含本项减免，计入金额和运费正确。每满减已确认不限次数。</label>
+  <div id="estimate" aria-live="polite"></div>
+</section>
+<section id="api" hidden aria-labelledby="apiTitle">
+  <div class="line"><h2 id="apiTitle">模型复核 · 可选</h2><button id="disconnect">关闭并清除密钥</button></div>
+  <p>兼容 Chat Completions。密钥只在本页临时使用，建议使用本机网关或受限密钥。请核对服务地址，请求可能计费。</p>
+  <div class="apiFields">
+    <label>API 地址<input id="endpoint" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.example.com/v1"></label>
+    <label>模型 ID<input id="modelId" autocomplete="off" spellcheck="false" placeholder="服务商提供的模型名"></label>
+    <label>API 密钥<input id="secret" type="password" autocomplete="off" placeholder="免密网关可留空"></label>
+  </div>
+  <p id="destination" class="muted"></p>
+  <div class="line"><button id="testApi">测试连接</button><span>仅发送固定测试短句，不含商品。</span></div>
+  <div class="line budget">
+    <label>本页当日请求上限
+      <select id="cap"><option value="0">不限</option><option>5</option><option>10</option><option>20</option><option>50</option></select>
+    </label>
+    <span id="usage"></span>
+    <small>包含测试和失败请求，刷新重置。闲置 30 分钟自动清除密钥。</small>
+  </div>
+  <p id="reviewHint">先加入对比，再勾选下方 1–5 件商品。仅限搜索和详情页，筛掉的商品会取消勾选。</p>
+  <div class="line"><button id="preview" disabled>预览复核</button><span id="picked"></span><button id="abort" hidden>取消请求</button></div>
+  <div id="confirmArea" hidden>
+    <p class="warn">请逐项检查标题、规格和优惠文案是否含个人信息。确认后将发送下列商品字段和固定复核指令，服务商可能留存内容。</p>
+    <pre id="outgoing"></pre>
+    <div class="line"><button id="submitReview" class="solid">确认发送并复核</button><button id="back">取消预览</button></div>
+  </div>
+  <p id="apiStatus" role="status"></p>
+</section>
 <section id="filters" hidden>
 <div class="line" id="platforms"></div>
-<div class="line"><input id="q" type="search" aria-label="搜索结果" placeholder="型号、关键词，可用空格分隔"><input id="min" type="number" min="0" step="0.01" placeholder="最低价" aria-label="最低价"><input id="max" type="number" min="0" step="0.01" placeholder="最高价" aria-label="最高价"></div>
+<div id="matchBar" class="line" hidden><label for="match">与基准比较</label>
+  <select id="match"><option value="">全部结果</option><option value="similar">同型号候选</option><option value="check">待核对</option><option value="different">分开比较</option></select>
+  <small id="matchCounts"></small>
+</div>
+<div class="line"><input id="q" type="search" aria-label="搜索结果" placeholder="型号、关键词，可用空格分隔"><input id="min" inputmode="decimal" placeholder="最低价" aria-label="最低价" aria-describedby="priceError"><input id="max" inputmode="decimal" placeholder="最高价" aria-label="最高价" aria-describedby="priceError"></div>
+<div id="priceError" role="alert" class="warn" hidden></div>
 <div id="selects" class="line"></div>
 <div class="line checks"><label><input type="checkbox" id="simple" checked>只看普通商品</label><label><input type="checkbox" id="clear">排除多型号</label><label><input type="checkbox" id="price">展示价升序</label></div>
+<div class="line comparison">
+  <label><input type="checkbox" id="fresh">只看近 30 分钟</label>
+  <label><input type="checkbox" id="group">同型号分组</label>
+  <select id="unit" aria-label="单位价比较">
+    <option value="">全部包装</option><option value="升">每升价升序</option>
+    <option value="千克">每千克价升序</option><option value="100抽">每百抽价升序</option>
+  </select>
+</div>
+<small id="unitHint" hidden>仅显示可折算的包装。金额筛选仍按整包展示价，旧报价排在最后。</small>
+<small id="groupHint" hidden>按品牌、型号和品类归组，组内区分版本、成色、规格和价格类型。同组仅供比对，不能证明是同一 SKU。</small>
 </section>
 <div id="counts" aria-live="polite"></div><section id="list"></section>
-<footer>仅分析已加载内容 · 未识别不代表没有优惠<br>不同规格、成色和条件价需分别比较。只有结算页整单应付可核实。</footer>
+<footer>仅分析已加载内容 · 未识别不代表没有优惠<br>读取时间反映样本新旧，优惠期限按页面标注及北京时间判断。<br>不同规格、成色和条件价需分别比较。只有结算页整单应付可核实。</footer>
 </main><script type="module" src="app.js"></script></body></html>

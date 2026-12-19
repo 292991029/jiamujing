@@ -1,14 +1,17 @@
 {
   "name": "jiamujing",
-  "version": "0.1.0",
+  "version": "0.5.0",
   "description": "价目镜 · Microsoft Edge 本地优惠分析与对比",
   "private": true,
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/core.test.js",
+    "test": "node --test tests/core.test.js tests/api.test.js tests/pc.test.js tests/basket.test.js tests/search.test.js tests/links.test.js",
+    "test:search": "node tests/search-edge.cjs",
+    "test:api": "node tests/api-edge.cjs",
     "test:edge": "node tests/edge.cjs --fixtures",
-    "test:privacy": "node tests/privacy.cjs"
+    "test:privacy": "node tests/privacy.cjs",
+    "test:links": "node tests/links-edge.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

@@ -46,6 +46,7 @@ async function test(){
   out.commonPhoneRemoved=!JSON.stringify(probe).includes('10000000000')
   const mixed=await read('https://www.goofish.com/item?id=56','<span class="desc--test">测试耳机 取件找 CONTACT_MARK，寄到 PLACE_MARK</span><div class="price--test">69</div>')
   out.freeTextMarkerSurvived=JSON.stringify(mixed).includes('CONTACT_MARK')
+  assert(!JSON.stringify(mixed).includes('_MARK'))
   const sku=await read('https://s.taobao.com/search?q=test','<a class="doubleCardWrapperMock" href="https://item.taobao.com/item.htm?id=88&amp;skuId=EXTRA_MARK&amp;ref=OTHER_MARK"><div>另一个商品</div><div>¥30</div></a>')
   out.nonNumericSkuRetained=JSON.stringify(sku).includes('EXTRA_MARK')
   // Feed only synthetic field sets to the actual packaged popup. Browser-provided
@@ -60,7 +61,7 @@ async function test(){
       chrome.scripting.executeScript=async()=>[{result:data}]
     },data)
     await p.goto(base)
-    await p.locator('article button').click({timeout:5000})
+    await p.getByRole('button',{name:'加入对比',exact:true}).click({timeout:5000})
     await p.locator('#status').filter({hasText:'新增 1 条'}).waitFor({timeout:5000})
     await p.close()
   }
@@ -91,6 +92,7 @@ async function test(){
   out.observedSockets=sockets
   console.log(JSON.stringify(out))
   assert(out.guestCard&&out.loginRouteRejected&&out.excludedOrderFields&&out.verificationBlocked)
+  assert(out.commonPhoneRemoved&&!out.nonNumericSkuRetained&&!out.filterValueAfterClear)
   assert.equal(attempts+sockets,0)
   assert.equal(out.sameProfileRows,2)
   assert.equal(out.sourceAfterThird,3)

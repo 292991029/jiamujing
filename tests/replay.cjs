@@ -55,8 +55,24 @@ module.exports=async ctx=>{
  assert.equal(order(cart).verified,null);assert.equal(cart.rows[0].quantity,2)
  const checkout=await read('https://trade.jd.com/shopping/order/getOrderInfo.action','<div id="checkout-floatbar"><div class="address">PRIVATE FIELD</div><span class="pay-title">应付总额：</span><span id="sumPayPriceId">¥130</span><span id="warePriceId">¥150</span><span id="couponPriceId">-¥30</span><span id="freightPriceId">¥10</span></div>')
  assert.equal(order(checkout).verified,13000);assert.equal(order(checkout).calc,13000)
+ assert.match(order(checkout).notes.join(' '),/结算页原文 · 应付总额: ¥130/)
  assert(!JSON.stringify(checkout).includes('PRIVATE FIELD'))
  const noLabel=await read('https://buy.taobao.com/auction/confirm_order.htm','<div id="J_Confirm"><div class="pay-title">商品原价</div><div class="pay-price">¥999</div></div>')
  assert.equal(order(noLabel).verified,null)
+ const label='<span class="pay-title">应付金额</span>'
+ const amount='<span class="pay-price">¥130</span>'
+ const preview=markup=>read('https://buy.tmall.com/auction/order/confirm_order.htm','<div id="J_Confirm">'+markup+'</div>')
+ const line='<div class="order-item">'+label+'<span class="pay-price">¥65</span></div>'
+ for(const body of [line,label+line,'<div>'+label+'</div><div>'+amount+'</div>',label+amount+amount,label+amount+label+amount]){
+   assert.equal(order(await preview(body)).verified,null)
+ }
+ assert.equal(order(await preview(line+label+amount)).verified,13000)
+ console.log('checkout: isolated line item, ambiguous and unrelated totals rejected OK')
+ const timed=await read('https://s.taobao.com/search','<a class="doubleCardWrapper" href="https://item.taobao.com/item.htm?id=7">纯牛奶 250ml×12盒<br>¥36<br>¥40<br>店铺券满40减4 有效期至2026年12月17日<br>满40减8 已过期</a>')
+ const at=t=>analyze(timed,Date.parse(t+'+08:00'))[0]
+ assert.equal(at('2026-12-17T23:59:59').gap,0)
+ assert.equal(at('2026-12-18T00:00:00').excluded.length,2)
+ assert.equal(at('2026-12-18T00:00:00').unitPrice.cost,1200)
+ console.log('search DOM: dated store coupon and per-litre price OK')
  console.log('detail x3, cart, checkout, missing label, sensitive-field exclusion OK')
 }
